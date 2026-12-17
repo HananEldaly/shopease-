@@ -1,0 +1,20 @@
+
+.about-image {
+  transform: translateX(-40px);
+}
+
+.about-content {
+  transform: translateX(40px);
+}
+
+.about-image.is-visible,
+.about-content.is-visible {
+  transform: translateX(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-image,
+  .about-content {
+    transform: none;
+  }
+}

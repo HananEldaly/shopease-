@@ -1,0 +1,190 @@
+
+<main class="min-h-screen bg-gray-50 py-10 sm:py-14">
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Breadcrumb -->
+    <div class="flex items-center gap-2 text-sm text-gray-500 mb-8">
+      <a routerLink="/" class="hover:text-sky-600 transition">Home</a>
+      <span>/</span>
+      <span class="text-sky-600 font-medium">My Orders</span>
+    </div>
+
+    <!-- Heading -->
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-10">
+      <div>
+        <p class="text-sky-600 font-semibold text-sm uppercase tracking-wider mb-2">
+          Your Shopping History
+        </p>
+
+        <h1 class="text-3xl sm:text-4xl font-bold text-gray-900">
+          My Orders
+        </h1>
+
+        <p class="text-gray-500 mt-2">
+          View and manage your previous purchases.
+        </p>
+      </div>
+
+      <div class="bg-white border border-gray-100 rounded-xl px-5 py-3 shadow-sm">
+        <p class="text-sm text-gray-500">Total Orders</p>
+        <p class="text-2xl font-bold text-sky-600">
+          {{ orders.length }}
+        </p>
+      </div>
+    </div>
+
+    <!-- Orders List -->
+    <ng-container *ngIf="orders.length > 0; else emptyOrders">
+
+      <div class="space-y-6">
+
+        <article
+          *ngFor="let order of orders"
+          class="bg-white border border-gray-100 rounded-2xl shadow-sm overflow-hidden"
+        >
+
+          <!-- Order Header -->
+          <div class="p-5 sm:p-6 border-b border-gray-100">
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+
+              <div>
+                <p class="text-xs text-gray-400 uppercase tracking-wide mb-1">
+                  Order Number
+                </p>
+
+                <h2 class="font-bold text-gray-900 text-lg">
+                  {{ order.orderId }}
+                </h2>
+
+                <p class="text-sm text-gray-500 mt-1">
+                  {{ order.orderDate | date:'mediumDate' }}
+                </p>
+              </div>
+
+              <span
+                class="inline-flex items-center w-fit px-4 py-2 rounded-full text-sm font-semibold"
+                [ngClass]="{
+                  'bg-orange-50 text-orange-600': order.status === 'Pending',
+                  'bg-green-50 text-green-600': order.status === 'Completed',
+                  'bg-red-50 text-red-600': order.status === 'Cancelled'
+                }"
+              >
+                <span class="w-2 h-2 rounded-full bg-current mr-2"></span>
+                {{ order.status }}
+              </span>
+
+            </div>
+
+          </div>
+
+          <!-- Products -->
+          <div class="p-5 sm:p-6">
+
+            <div class="space-y-5">
+
+              <div
+                *ngFor="let item of order.items"
+                class="flex items-center gap-4"
+              >
+
+                <div class="w-20 h-20 shrink-0 bg-gray-50 rounded-xl p-2">
+                  <img
+                    [src]="item.thumbnail"
+                    [alt]="item.title"
+                    class="w-full h-full object-contain"
+                  />
+                </div>
+
+                <div class="flex-1 min-w-0">
+                  <h3 class="font-semibold text-gray-800 line-clamp-2">
+                    {{ item.title }}
+                  </h3>
+
+                  <p class="text-sm text-gray-500 mt-1">
+                    Quantity: {{ item.quantity }}
+                  </p>
+
+                  <p class="text-sm font-semibold text-sky-600 mt-1">
+                    {{ item.price | currency:'USD' }}
+                  </p>
+                </div>
+
+                <div class="text-right shrink-0">
+                  <p class="font-bold text-gray-900">
+                    {{ item.price * item.quantity | currency:'USD' }}
+                  </p>
+                </div>
+
+              </div>
+
+            </div>
+
+            <!-- Order Footer -->
+            <div class="border-t border-gray-100 mt-6 pt-5">
+
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+
+                <div>
+                  <p class="text-sm text-gray-500">
+                    {{ getTotalItems(order) }} items
+                    <span class="mx-1">•</span>
+                    {{ order.paymentMethod }}
+                  </p>
+                </div>
+
+                <div class="flex items-center justify-between sm:justify-end gap-6">
+                  <span class="text-sm font-medium text-gray-500">
+                    Order Total
+                  </span>
+
+                  <span class="text-xl font-bold text-sky-600">
+                    {{ order.total | currency:'USD' }}
+                  </span>
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </article>
+
+      </div>
+
+    </ng-container>
+
+    <!-- Empty Orders -->
+    <ng-template #emptyOrders>
+
+      <div class="bg-white rounded-2xl border border-gray-100 shadow-sm py-16 px-6 text-center">
+
+        <div class="w-20 h-20 bg-sky-50 text-sky-600 rounded-full flex items-center justify-center mx-auto mb-6">
+          <span class="text-3xl">📦</span>
+        </div>
+
+        <h2 class="text-2xl font-bold text-gray-900 mb-3">
+          No Orders Yet
+        </h2>
+
+        <p class="text-gray-500 max-w-md mx-auto mb-8">
+          You haven't placed any orders yet. Start exploring our products
+          and find something you'll love!
+        </p>
+
+        <a
+          routerLink="/products"
+          class="inline-block bg-sky-600 hover:bg-sky-700 text-white font-semibold px-8 py-3 rounded-xl transition"
+        >
+          Start Shopping
+        </a>
+
+      </div>
+
+    </ng-template>
+
+  </div>
+
+</main>
