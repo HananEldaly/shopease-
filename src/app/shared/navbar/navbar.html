@@ -15,67 +15,75 @@
         <!-- Desktop Navigation -->
         <div class="hidden md:flex items-center gap-8 text-gray-600 font-medium">
 
-            <!-- Home -->
             <a
                 routerLink="/"
                 routerLinkActive="text-sky-600"
                 [routerLinkActiveOptions]="{ exact: true }"
                 class="hover:text-sky-600 transition">
-
-                Home
+                {{ 'NAV.HOME' | translate }}
             </a>
 
-            <!-- Shop -->
             <a
                 routerLink="/products"
                 routerLinkActive="text-sky-600"
                 class="hover:text-sky-600 transition">
-
-                Shop
+                {{ 'NAV.SHOP' | translate }}
             </a>
 
-            <!-- Categories -->
             <a
                 routerLink="/"
                 fragment="categories"
                 (click)="activeFragment = 'categories'"
                 [class.text-sky-600]="activeFragment === 'categories'"
                 class="hover:text-sky-600 transition">
-
-                Categories
+                {{ 'NAV.CATEGORIES' | translate }}
             </a>
 
-            <!-- About -->
             <a
                 routerLink="/"
                 fragment="about"
                 (click)="activeFragment = 'about'"
                 [class.text-sky-600]="activeFragment === 'about'"
                 class="hover:text-sky-600 transition">
-
-                About
+                {{ 'NAV.ABOUT' | translate }}
             </a>
 
-            <!-- My Orders -->
             <a
                 routerLink="/my-orders"
                 routerLinkActive="text-sky-600"
                 class="hover:text-sky-600 transition">
-
-                My Orders
+                {{ 'NAV.MY_ORDERS' | translate }}
             </a>
 
         </div>
 
         <!-- Actions -->
-        <div class="flex items-center gap-4 sm:gap-5">
+        <div class="flex items-center gap-3 sm:gap-5">
+
+            <!-- Language Switcher -->
+            <button
+                type="button"
+                (click)="toggleLanguage()"
+                class="flex items-center gap-1.5 text-gray-600 hover:text-sky-600 transition font-semibold text-sm"
+                [attr.aria-label]="languageService.isArabic ? 'Switch to English' : 'التغيير إلى العربية'">
+
+                <lucide-icon
+                    [img]="Languages"
+                    [size]="20">
+                </lucide-icon>
+
+                <span>
+                    {{ languageService.isArabic ? 'EN' : 'AR' }}
+                </span>
+
+            </button>
 
             <!-- Wishlist -->
             <a
                 routerLink="/wishlist"
                 routerLinkActive="text-sky-600"
-                title="Wishlist"
-                aria-label="Wishlist"
+                [title]="'NAV.WISHLIST' | translate"
+                [attr.aria-label]="'NAV.WISHLIST' | translate"
                 class="relative flex items-center justify-center text-gray-600 hover:text-sky-600 transition-colors">
 
                 <lucide-icon
@@ -98,8 +106,8 @@
             <a
                 routerLink="/cart"
                 routerLinkActive="text-sky-600"
-                title="Shopping Cart"
-                aria-label="Shopping Cart"
+                [title]="'NAV.CART' | translate"
+                [attr.aria-label]="'NAV.CART' | translate"
                 class="relative flex items-center justify-center text-gray-600 hover:text-sky-600 transition-colors">
 
                 <lucide-icon
@@ -144,57 +152,47 @@
 
             <div class="flex flex-col gap-4 text-gray-600 font-medium">
 
-                <!-- Home -->
                 <a
                     routerLink="/"
                     routerLinkActive="text-sky-600"
                     [routerLinkActiveOptions]="{ exact: true }"
                     (click)="closeMobileMenu()"
                     class="hover:text-sky-600 transition">
-
-                    Home
+                    {{ 'NAV.HOME' | translate }}
                 </a>
 
-                <!-- Shop -->
                 <a
                     routerLink="/products"
                     routerLinkActive="text-sky-600"
                     (click)="closeMobileMenu()"
                     class="hover:text-sky-600 transition">
-
-                    Shop
+                    {{ 'NAV.SHOP' | translate }}
                 </a>
 
-                <!-- Categories -->
                 <a
                     routerLink="/"
                     fragment="categories"
                     (click)="activeFragment = 'categories'; closeMobileMenu()"
                     [class.text-sky-600]="activeFragment === 'categories'"
                     class="hover:text-sky-600 transition">
-
-                    Categories
+                    {{ 'NAV.CATEGORIES' | translate }}
                 </a>
 
-                <!-- About -->
                 <a
                     routerLink="/"
                     fragment="about"
                     (click)="activeFragment = 'about'; closeMobileMenu()"
                     [class.text-sky-600]="activeFragment === 'about'"
                     class="hover:text-sky-600 transition">
-
-                    About
+                    {{ 'NAV.ABOUT' | translate }}
                 </a>
 
-                <!-- My Orders -->
                 <a
                     routerLink="/my-orders"
                     routerLinkActive="text-sky-600"
                     (click)="closeMobileMenu()"
                     class="hover:text-sky-600 transition">
-
-                    My Orders
+                    {{ 'NAV.MY_ORDERS' | translate }}
                 </a>
 
                 <!-- Wishlist & Cart -->
@@ -207,7 +205,7 @@
                         class="flex items-center gap-2 hover:text-sky-600 transition">
 
                         <lucide-icon [img]="Heart" [size]="20"></lucide-icon>
-                        Wishlist
+                        {{ 'NAV.WISHLIST' | translate }}
                     </a>
 
                     <a
@@ -217,10 +215,24 @@
                         class="flex items-center gap-2 hover:text-sky-600 transition">
 
                         <lucide-icon [img]="ShoppingCart" [size]="20"></lucide-icon>
-                        Cart
+                        {{ 'NAV.CART' | translate }}
                     </a>
 
                 </div>
+
+                <!-- Mobile Language Switcher -->
+                <button
+                    type="button"
+                    (click)="toggleLanguage()"
+                    class="border-t border-gray-100 pt-4 flex items-center gap-2 text-sky-600 hover:text-sky-700 transition text-left font-semibold">
+
+                    <lucide-icon [img]="Languages" [size]="20"></lucide-icon>
+
+                    {{ languageService.isArabic
+                        ? 'Switch to English'
+                        : 'التغيير إلى العربية' }}
+
+                </button>
 
             </div>
 

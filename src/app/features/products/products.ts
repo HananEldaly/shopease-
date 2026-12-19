@@ -12,24 +12,37 @@ import {
 
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { TranslatePipe } from '@ngx-translate/core';
+import { switchMap } from 'rxjs';
 
 import { ProductsService } from '../../services/products';
 import { Product, ProductCategory } from '../../models/product';
 import { CartService } from '../../services/cart';
 import { Wishlist } from '../../services/wishlist';
 
+import { LanguageService } from '../../services/language';
+import {
+  ProductTranslationService,
+  ProductTranslation
+} from '../../services/product-translation';
+
 @Component({
   selector: 'app-products',
-  imports: [FormsModule, RouterLink],
+  standalone: true,
+  imports: [FormsModule, RouterLink, TranslatePipe],
   templateUrl: './products.html',
   styleUrl: './products.css',
 })
 export class Products implements OnInit, AfterViewInit, OnDestroy {
+
   private cdr = inject(ChangeDetectorRef);
   private productsService = inject(ProductsService);
   private route = inject(ActivatedRoute);
   private cartService = inject(CartService);
   private wishlistService = inject(Wishlist);
+
+  private languageService = inject(LanguageService);
+  private productTranslationService = inject(ProductTranslationService);
 
   cartMessage = '';
   private toastTimeout?: ReturnType<typeof setTimeout>;
@@ -37,6 +50,8 @@ export class Products implements OnInit, AfterViewInit, OnDestroy {
 
   products: Product[] = [];
   categories: ProductCategory[] = [];
+
+  translations: Record<string, ProductTranslation> = {};
 
   loading = false;
   loadingMore = false;
@@ -72,6 +87,7 @@ export class Products implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ngOnInit(): void {
+
     this.route.queryParamMap.subscribe(params => {
       this.selectedCategory = params.get('category') || 'All';
       this.resetVisibleProducts();
@@ -79,6 +95,7 @@ export class Products implements OnInit, AfterViewInit, OnDestroy {
 
     this.loadProducts();
     this.loadCategories();
+    this.listenToLanguageChanges();
   }
 
   ngAfterViewInit(): void {
@@ -130,7 +147,7 @@ export class Products implements OnInit, AfterViewInit, OnDestroy {
       },
       error: (err) => {
         console.error('API ERROR:', err);
-        this.errorMessage = 'Something went wrong. Please try again.';
+        this.errorMessage = 'PRODUCTS.ERROR';
         this.loading = false;
         this.cdr.markForCheck();
       }
@@ -150,6 +167,53 @@ export class Products implements OnInit, AfterViewInit, OnDestroy {
     });
   }
 
+  // Listen to Language Changes
+  listenToLanguageChanges(): void {
+    this.languageService.language$
+      .pipe(
+        switchMap(language =>
+          this.productTranslationService.getTranslations(language)
+        )
+      )
+      .subscribe(translations => {
+        this.translations = translations;
+        this.resetVisibleProducts();
+        this.cdr.markForCheck();
+      });
+  }
+
+  // Get Translated Product
+  getTranslatedProduct(product: Product): Product {
+
+    const translation = this.translations[product.id.toString()];
+
+    return {
+      ...product,
+      title: translation?.title || product.title,
+      description: translation?.description || product.description,
+      brand: translation?.brand || product.brand,
+      shippingInformation:
+        translation?.shippingInformation || product.shippingInformation,
+      warrantyInformation:
+        translation?.warrantyInformation || product.warrantyInformation,
+      returnPolicy:
+        translation?.returnPolicy || product.returnPolicy
+    };
+  }
+
+  // Category Translation
+  getCategoryTranslationKey(slug: string): string {
+    return `PRODUCTS.CATEGORY_NAMES.${slug}`;
+  }
+
+  getSelectedCategoryName(): string {
+    if (this.selectedCategory === 'All') {
+      return 'PRODUCTS.ALL_CATEGORIES';
+    }
+
+    return this.getCategoryTranslationKey(this.selectedCategory);
+  }
+
   // Dropdowns
   toggleDropdown(dropdown: 'category' | 'sort'): void {
     this.activeDropdown =
@@ -166,14 +230,6 @@ export class Products implements OnInit, AfterViewInit, OnDestroy {
     this.resetVisibleProducts();
   }
 
-  getSelectedCategoryName(): string {
-    if (this.selectedCategory === 'All') {
-      return 'All Categories';
-    }
-
-    return this.getCategoryName(this.selectedCategory);
-  }
-
   selectSort(value: string): void {
     this.sortBy = value;
     this.activeDropdown = null;
@@ -183,13 +239,13 @@ export class Products implements OnInit, AfterViewInit, OnDestroy {
   getSelectedSortName(): string {
     switch (this.sortBy) {
       case 'lowToHigh':
-        return 'Price: Low to High';
+        return 'PRODUCTS.SORT.LOW_TO_HIGH';
 
       case 'highToLow':
-        return 'Price: High to Low';
+        return 'PRODUCTS.SORT.HIGH_TO_LOW';
 
       default:
-        return 'Default Sorting';
+        return 'PRODUCTS.SORT.DEFAULT';
     }
   }
 
@@ -202,7 +258,9 @@ export class Products implements OnInit, AfterViewInit, OnDestroy {
 
   // Progressive Loading
   get visibleProducts(): Product[] {
-    return this.filteredProducts.slice(0, this.visibleCount);
+    return this.filteredProducts
+      .slice(0, this.visibleCount)
+      .map(product => this.getTranslatedProduct(product));
   }
 
   get hasMoreProducts(): boolean {
@@ -221,7 +279,6 @@ export class Products implements OnInit, AfterViewInit, OnDestroy {
     this.loadingMore = true;
     this.cdr.markForCheck();
 
-    // Show skeletons briefly before revealing the next products
     this.loadMoreTimeout = setTimeout(() => {
       this.visibleCount = Math.min(
         this.visibleCount + this.pageSize,
@@ -246,13 +303,28 @@ export class Products implements OnInit, AfterViewInit, OnDestroy {
 
   // Cart
   addToCart(product: Product): void {
-    this.cartService.addToCart(product);
-    this.showCartToast(product.title);
+
+    const originalProduct = this.products.find(
+      item => item.id === product.id
+    );
+
+    if (!originalProduct) return;
+
+    this.cartService.addToCart(originalProduct);
+
+    this.showCartToast(this.getTranslatedProduct(originalProduct).title);
   }
 
   // Wishlist
   toggleWishlist(product: Product): void {
-    this.wishlistService.toggleWishlist(product);
+
+    const originalProduct = this.products.find(
+      item => item.id === product.id
+    );
+
+    if (!originalProduct) return;
+
+    this.wishlistService.toggleWishlist(originalProduct);
     this.cdr.markForCheck();
   }
 
@@ -262,7 +334,7 @@ export class Products implements OnInit, AfterViewInit, OnDestroy {
 
   // Cart Toast
   showCartToast(productName: string): void {
-    this.cartMessage = `${productName} added successfully!`;
+    this.cartMessage = productName;
 
     if (this.toastTimeout) {
       clearTimeout(this.toastTimeout);
@@ -276,19 +348,21 @@ export class Products implements OnInit, AfterViewInit, OnDestroy {
     }, 3000);
   }
 
-  // Category Name
-  getCategoryName(slug: string): string {
-    return this.categories.find(
-      category => category.slug === slug
-    )?.name || slug;
-  }
-
   // Filtered and Sorted Products
   get filteredProducts(): Product[] {
+
+    const search = this.searchTerm.trim().toLowerCase();
+
     let result = this.products.filter(product => {
-      const matchesSearch = product.title
-        .toLowerCase()
-        .includes(this.searchTerm.toLowerCase());
+
+      const translatedProduct = this.getTranslatedProduct(product);
+
+      const matchesSearch =
+        !search ||
+        translatedProduct.title.toLowerCase().includes(search) ||
+        product.title.toLowerCase().includes(search) ||
+        translatedProduct.description?.toLowerCase().includes(search) ||
+        product.description.toLowerCase().includes(search);
 
       const matchesCategory =
         this.selectedCategory === 'All' ||

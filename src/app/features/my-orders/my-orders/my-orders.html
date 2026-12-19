@@ -5,29 +5,35 @@
 
     <!-- Breadcrumb -->
     <div class="flex items-center gap-2 text-sm text-gray-500 mb-8">
-      <a routerLink="/" class="hover:text-sky-600 transition">Home</a>
+      <a routerLink="/" class="hover:text-sky-600 transition">
+        {{ 'MY_ORDERS.HOME' | translate }}
+      </a>
       <span>/</span>
-      <span class="text-sky-600 font-medium">My Orders</span>
+      <span class="text-sky-600 font-medium">
+        {{ 'MY_ORDERS.BREADCRUMB' | translate }}
+      </span>
     </div>
 
     <!-- Heading -->
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-10">
       <div>
         <p class="text-sky-600 font-semibold text-sm uppercase tracking-wider mb-2">
-          Your Shopping History
+          {{ 'MY_ORDERS.SUBTITLE' | translate }}
         </p>
 
         <h1 class="text-3xl sm:text-4xl font-bold text-gray-900">
-          My Orders
+          {{ 'MY_ORDERS.TITLE' | translate }}
         </h1>
 
         <p class="text-gray-500 mt-2">
-          View and manage your previous purchases.
+          {{ 'MY_ORDERS.DESCRIPTION' | translate }}
         </p>
       </div>
 
       <div class="bg-white border border-gray-100 rounded-xl px-5 py-3 shadow-sm">
-        <p class="text-sm text-gray-500">Total Orders</p>
+        <p class="text-sm text-gray-500">
+          {{ 'MY_ORDERS.TOTAL_ORDERS' | translate }}
+        </p>
         <p class="text-2xl font-bold text-sky-600">
           {{ orders.length }}
         </p>
@@ -51,7 +57,7 @@
 
               <div>
                 <p class="text-xs text-gray-400 uppercase tracking-wide mb-1">
-                  Order Number
+                  {{ 'MY_ORDERS.ORDER_NUMBER' | translate }}
                 </p>
 
                 <h2 class="font-bold text-gray-900 text-lg">
@@ -72,7 +78,7 @@
                 }"
               >
                 <span class="w-2 h-2 rounded-full bg-current mr-2"></span>
-                {{ order.status }}
+                {{ ('MY_ORDERS.STATUS.' + order.status) | translate }}
               </span>
 
             </div>
@@ -103,7 +109,7 @@
                   </h3>
 
                   <p class="text-sm text-gray-500 mt-1">
-                    Quantity: {{ item.quantity }}
+                    {{ 'MY_ORDERS.QUANTITY' | translate }}: {{ item.quantity }}
                   </p>
 
                   <p class="text-sm font-semibold text-sky-600 mt-1">
@@ -128,15 +134,16 @@
 
                 <div>
                   <p class="text-sm text-gray-500">
-                    {{ getTotalItems(order) }} items
+                    {{ getTotalItems(order) }}
+                    {{ 'MY_ORDERS.ITEMS' | translate }}
                     <span class="mx-1">•</span>
-                    {{ order.paymentMethod }}
+                    {{ 'MY_ORDERS.CASH_ON_DELIVERY' | translate }}
                   </p>
                 </div>
 
                 <div class="flex items-center justify-between sm:justify-end gap-6">
                   <span class="text-sm font-medium text-gray-500">
-                    Order Total
+                    {{ 'MY_ORDERS.ORDER_TOTAL' | translate }}
                   </span>
 
                   <span class="text-xl font-bold text-sky-600">
@@ -166,19 +173,18 @@
         </div>
 
         <h2 class="text-2xl font-bold text-gray-900 mb-3">
-          No Orders Yet
+          {{ 'MY_ORDERS.EMPTY_TITLE' | translate }}
         </h2>
 
         <p class="text-gray-500 max-w-md mx-auto mb-8">
-          You haven't placed any orders yet. Start exploring our products
-          and find something you'll love!
+          {{ 'MY_ORDERS.EMPTY_DESCRIPTION' | translate }}
         </p>
 
         <a
           routerLink="/products"
           class="inline-block bg-sky-600 hover:bg-sky-700 text-white font-semibold px-8 py-3 rounded-xl transition"
         >
-          Start Shopping
+          {{ 'MY_ORDERS.START_SHOPPING' | translate }}
         </a>
 
       </div>

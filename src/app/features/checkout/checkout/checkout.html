@@ -4,23 +4,35 @@
 
     <!-- Breadcrumb -->
     <div class="flex items-center gap-2 text-sm text-gray-500 mb-8">
-      <a routerLink="/" class="hover:text-sky-600 transition">Home</a>
+      <a routerLink="/" class="hover:text-sky-600 transition">
+        {{ 'CHECKOUT.HOME' | translate }}
+      </a>
+
       <span>/</span>
-      <a routerLink="/cart" class="hover:text-sky-600 transition">Cart</a>
+
+      <a routerLink="/cart" class="hover:text-sky-600 transition">
+        {{ 'CHECKOUT.CART' | translate }}
+      </a>
+
       <span>/</span>
-      <span class="text-sky-600 font-medium">Checkout</span>
+
+      <span class="text-sky-600 font-medium">
+        {{ 'CHECKOUT.BREADCRUMB' | translate }}
+      </span>
     </div>
 
     <!-- Heading -->
     <div class="mb-10">
       <p class="text-sky-600 font-semibold text-sm uppercase tracking-wider mb-2">
-        Almost there
+        {{ 'CHECKOUT.SUBTITLE' | translate }}
       </p>
+
       <h1 class="text-3xl sm:text-4xl font-bold text-gray-900">
-        Checkout
+        {{ 'CHECKOUT.TITLE' | translate }}
       </h1>
+
       <p class="text-gray-500 mt-2">
-        Complete your shipping details to place your order.
+        {{ 'CHECKOUT.DESCRIPTION' | translate }}
       </p>
     </div>
 
@@ -37,10 +49,11 @@
 
           <div class="mb-7">
             <h2 class="text-xl font-bold text-gray-900">
-              Shipping Information
+              {{ 'CHECKOUT.SHIPPING_INFORMATION' | translate }}
             </h2>
+
             <p class="text-sm text-gray-500 mt-1">
-              Enter your details so we can prepare your order.
+              {{ 'CHECKOUT.SHIPPING_DESCRIPTION' | translate }}
             </p>
           </div>
 
@@ -49,8 +62,9 @@
             <!-- Full Name -->
             <div class="sm:col-span-2">
               <label class="block text-sm font-semibold text-gray-700 mb-2">
-                Full Name *
+                {{ 'CHECKOUT.FULL_NAME' | translate }} *
               </label>
+
               <input
                 type="text"
                 name="fullName"
@@ -58,21 +72,25 @@
                 #fullName="ngModel"
                 required
                 minlength="3"
-                placeholder="Enter your full name"
+                [placeholder]="'CHECKOUT.FULL_NAME_PLACEHOLDER' | translate"
                 class="w-full px-4 py-3 rounded-xl border border-gray-200 outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100 transition"
                 [class.border-red-400]="fullName.invalid && fullName.touched"
               />
-              <p *ngIf="fullName.invalid && fullName.touched"
-                 class="text-red-500 text-xs mt-1">
-                Please enter your name (at least 3 characters).
+
+              <p
+                *ngIf="fullName.invalid && fullName.touched"
+                class="text-red-500 text-xs mt-1"
+              >
+                {{ 'CHECKOUT.FULL_NAME_ERROR' | translate }}
               </p>
             </div>
 
             <!-- Email -->
             <div>
               <label class="block text-sm font-semibold text-gray-700 mb-2">
-                Email Address *
+                {{ 'CHECKOUT.EMAIL' | translate }} *
               </label>
+
               <input
                 type="email"
                 name="email"
@@ -80,21 +98,25 @@
                 #email="ngModel"
                 required
                 email
-                placeholder="example@email.com"
+                [placeholder]="'CHECKOUT.EMAIL_PLACEHOLDER' | translate"
                 class="w-full px-4 py-3 rounded-xl border border-gray-200 outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100 transition"
                 [class.border-red-400]="email.invalid && email.touched"
               />
-              <p *ngIf="email.invalid && email.touched"
-                 class="text-red-500 text-xs mt-1">
-                Please enter a valid email address.
+
+              <p
+                *ngIf="email.invalid && email.touched"
+                class="text-red-500 text-xs mt-1"
+              >
+                {{ 'CHECKOUT.EMAIL_ERROR' | translate }}
               </p>
             </div>
 
             <!-- Phone -->
             <div>
               <label class="block text-sm font-semibold text-gray-700 mb-2">
-                Phone Number *
+                {{ 'CHECKOUT.PHONE' | translate }} *
               </label>
+
               <input
                 type="tel"
                 name="phone"
@@ -102,21 +124,25 @@
                 #phone="ngModel"
                 required
                 pattern="^[0-9+() -]{8,20}$"
-                placeholder="Enter your phone number"
+                [placeholder]="'CHECKOUT.PHONE_PLACEHOLDER' | translate"
                 class="w-full px-4 py-3 rounded-xl border border-gray-200 outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100 transition"
                 [class.border-red-400]="phone.invalid && phone.touched"
               />
-              <p *ngIf="phone.invalid && phone.touched"
-                 class="text-red-500 text-xs mt-1">
-                Please enter a valid phone number.
+
+              <p
+                *ngIf="phone.invalid && phone.touched"
+                class="text-red-500 text-xs mt-1"
+              >
+                {{ 'CHECKOUT.PHONE_ERROR' | translate }}
               </p>
             </div>
 
             <!-- Address -->
             <div class="sm:col-span-2">
               <label class="block text-sm font-semibold text-gray-700 mb-2">
-                Street Address *
+                {{ 'CHECKOUT.ADDRESS' | translate }} *
               </label>
+
               <input
                 type="text"
                 name="address"
@@ -124,47 +150,55 @@
                 #address="ngModel"
                 required
                 minlength="5"
-                placeholder="House number, street name, apartment..."
+                [placeholder]="'CHECKOUT.ADDRESS_PLACEHOLDER' | translate"
                 class="w-full px-4 py-3 rounded-xl border border-gray-200 outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100 transition"
                 [class.border-red-400]="address.invalid && address.touched"
               />
-              <p *ngIf="address.invalid && address.touched"
-                 class="text-red-500 text-xs mt-1">
-                Please enter your full address.
+
+              <p
+                *ngIf="address.invalid && address.touched"
+                class="text-red-500 text-xs mt-1"
+              >
+                {{ 'CHECKOUT.ADDRESS_ERROR' | translate }}
               </p>
             </div>
 
             <!-- City -->
             <div>
               <label class="block text-sm font-semibold text-gray-700 mb-2">
-                City *
+                {{ 'CHECKOUT.CITY' | translate }} *
               </label>
+
               <input
                 type="text"
                 name="city"
                 [(ngModel)]="customer.city"
                 #city="ngModel"
                 required
-                placeholder="Enter your city"
+                [placeholder]="'CHECKOUT.CITY_PLACEHOLDER' | translate"
                 class="w-full px-4 py-3 rounded-xl border border-gray-200 outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100 transition"
                 [class.border-red-400]="city.invalid && city.touched"
               />
-              <p *ngIf="city.invalid && city.touched"
-                 class="text-red-500 text-xs mt-1">
-                City is required.
+
+              <p
+                *ngIf="city.invalid && city.touched"
+                class="text-red-500 text-xs mt-1"
+              >
+                {{ 'CHECKOUT.CITY_ERROR' | translate }}
               </p>
             </div>
 
             <!-- Postal Code -->
             <div>
               <label class="block text-sm font-semibold text-gray-700 mb-2">
-                Postal Code
+                {{ 'CHECKOUT.POSTAL_CODE' | translate }}
               </label>
+
               <input
                 type="text"
                 name="postalCode"
                 [(ngModel)]="customer.postalCode"
-                placeholder="Enter postal code"
+                [placeholder]="'CHECKOUT.POSTAL_CODE_PLACEHOLDER' | translate"
                 class="w-full px-4 py-3 rounded-xl border border-gray-200 outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100 transition"
               />
             </div>
@@ -172,14 +206,18 @@
             <!-- Notes -->
             <div class="sm:col-span-2">
               <label class="block text-sm font-semibold text-gray-700 mb-2">
-                Order Notes
-                <span class="text-gray-400 font-normal">(Optional)</span>
+                {{ 'CHECKOUT.NOTES' | translate }}
+
+                <span class="text-gray-400 font-normal">
+                  ({{ 'CHECKOUT.OPTIONAL' | translate }})
+                </span>
               </label>
+
               <textarea
                 name="notes"
                 [(ngModel)]="customer.notes"
                 rows="3"
-                placeholder="Any special instructions for your delivery?"
+                [placeholder]="'CHECKOUT.NOTES_PLACEHOLDER' | translate"
                 class="w-full px-4 py-3 rounded-xl border border-gray-200 outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100 transition resize-none"
               ></textarea>
             </div>
@@ -189,23 +227,29 @@
 
         <!-- Payment Method -->
         <div class="bg-white rounded-2xl border border-gray-100 p-5 sm:p-8 shadow-sm">
+
           <h2 class="text-xl font-bold text-gray-900 mb-2">
-            Payment Method
+            {{ 'CHECKOUT.PAYMENT_METHOD' | translate }}
           </h2>
+
           <p class="text-sm text-gray-500 mb-6">
-            Choose how you would like to pay.
+            {{ 'CHECKOUT.PAYMENT_DESCRIPTION' | translate }}
           </p>
 
           <div class="border-2 border-sky-500 bg-sky-50 rounded-xl p-5 flex items-center gap-4">
+
             <div class="w-5 h-5 rounded-full border-[6px] border-sky-600 bg-white shrink-0"></div>
+
             <div>
               <p class="font-semibold text-gray-900">
-                Cash on Delivery
+                {{ 'CHECKOUT.CASH_ON_DELIVERY' | translate }}
               </p>
+
               <p class="text-sm text-gray-500 mt-1">
-                Pay when your order arrives.
+                {{ 'CHECKOUT.PAY_ON_ARRIVAL' | translate }}
               </p>
             </div>
+
           </div>
         </div>
 
@@ -216,7 +260,7 @@
         <div class="bg-white rounded-2xl border border-gray-100 p-5 sm:p-7 shadow-sm lg:sticky lg:top-24">
 
           <h2 class="text-xl font-bold text-gray-900 mb-6">
-            Order Summary
+            {{ 'CHECKOUT.ORDER_SUMMARY' | translate }}
           </h2>
 
           <!-- Products -->
@@ -232,6 +276,7 @@
                   [alt]="item.title"
                   class="w-16 h-16 object-contain rounded-xl bg-gray-50 p-1"
                 />
+
                 <span class="absolute -top-2 -right-2 bg-sky-600 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">
                   {{ item.quantity }}
                 </span>
@@ -241,8 +286,10 @@
                 <h3 class="text-sm font-semibold text-gray-800 line-clamp-2">
                   {{ item.title }}
                 </h3>
+
                 <p class="text-xs text-gray-500 mt-1">
-                  {{ item.price | currency:'USD' }} each
+                  {{ item.price | currency:'USD' }}
+                  {{ 'CHECKOUT.EACH' | translate }}
                 </p>
               </div>
 
@@ -257,26 +304,33 @@
 
           <!-- Totals -->
           <div class="space-y-4 text-sm">
+
             <div class="flex justify-between text-gray-600">
-              <span>Subtotal</span>
+              <span>{{ 'CHECKOUT.SUBTOTAL' | translate }}</span>
+
               <span class="font-semibold text-gray-900">
                 {{ subtotal | currency:'USD' }}
               </span>
             </div>
 
             <div class="flex justify-between text-gray-600">
-              <span>Shipping</span>
+              <span>{{ 'CHECKOUT.SHIPPING' | translate }}</span>
+
               <span class="font-semibold text-green-600">
-                Free
+                {{ 'CHECKOUT.FREE' | translate }}
               </span>
             </div>
 
             <div class="border-t border-gray-100 pt-4 flex justify-between items-center">
-              <span class="text-base font-bold text-gray-900">Total</span>
+              <span class="text-base font-bold text-gray-900">
+                {{ 'CHECKOUT.TOTAL' | translate }}
+              </span>
+
               <span class="text-xl font-bold text-sky-600">
                 {{ total | currency:'USD' }}
               </span>
             </div>
+
           </div>
 
           <button
@@ -284,18 +338,22 @@
             [disabled]="checkoutForm.invalid || isSubmitting || cartItems.length === 0"
             class="w-full mt-7 bg-sky-600 hover:bg-sky-700 disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-semibold py-3.5 rounded-xl transition shadow-lg shadow-sky-100"
           >
-            {{ isSubmitting ? 'Placing Order...' : 'Place Order' }}
+            {{
+              (isSubmitting
+                ? 'CHECKOUT.PLACING_ORDER'
+                : 'CHECKOUT.PLACE_ORDER') | translate
+            }}
           </button>
 
           <a
             routerLink="/cart"
             class="block text-center text-sm text-gray-500 hover:text-sky-600 mt-5 transition"
           >
-            ← Back to Cart
+            ← {{ 'CHECKOUT.BACK_TO_CART' | translate }}
           </a>
 
           <p class="text-xs text-gray-400 text-center mt-6">
-            Your order details will be saved for this demo.
+            {{ 'CHECKOUT.DEMO_NOTE' | translate }}
           </p>
 
         </div>

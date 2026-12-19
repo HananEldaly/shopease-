@@ -1,4 +1,3 @@
-
 import {
   Component,
   inject,
@@ -10,10 +9,11 @@ import { ProductsService } from '../../../services/products';
 import { ProductCategory } from '../../../models/product';
 import { Router } from '@angular/router';
 import { Reveal } from '../../../shared/directives/reveal';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-categories',
-  imports: [Reveal],
+  imports: [Reveal, TranslatePipe],
   templateUrl: './categories.html',
   styleUrl: './categories.css',
 })
@@ -64,7 +64,7 @@ export class Categories implements OnInit {
 
       error: (error) => {
         console.error('Categories API Error:', error);
-        this.errorMessage = 'Failed to load categories.';
+        this.errorMessage = 'HOME.CATEGORIES.ERROR';
         this.loading = false;
         this.cdr.markForCheck();
       }

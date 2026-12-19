@@ -5,26 +5,28 @@
     <!-- Breadcrumb -->
     <div class="text-sm text-gray-500 mb-8 flex items-center gap-2">
       <a routerLink="/" class="hover:text-sky-600 transition-colors">
-        Home
+        {{ 'PRODUCTS.HOME' | translate }}
       </a>
-
       <span>/</span>
-
-      <span class="text-gray-800 font-medium">Products</span>
+      <span class="text-gray-800 font-medium">
+        {{ 'PRODUCTS.BREADCRUMB' | translate }}
+      </span>
     </div>
 
     <!-- Heading -->
     <div class="mb-10">
-      <p class="text-sky-600 font-semibold mb-2">OUR STORE</p>
+      <p class="text-sky-600 font-semibold mb-2">
+        {{ 'PRODUCTS.SUBTITLE' | translate }}
+      </p>
 
       <h1 class="text-4xl font-bold text-gray-900 capitalize">
-        {{ selectedCategory === 'All'
-          ? 'All Products'
-          : getCategoryName(selectedCategory) }}
+        {{ (selectedCategory === 'All'
+          ? 'PRODUCTS.ALL_PRODUCTS'
+          : getCategoryTranslationKey(selectedCategory)) | translate }}
       </h1>
 
       <p class="text-gray-500 mt-3">
-        Explore our collection and find your favorites.
+        {{ 'PRODUCTS.DESCRIPTION' | translate }}
       </p>
     </div>
 
@@ -34,12 +36,12 @@
       <!-- Search -->
       <div class="sm:col-span-2 lg:col-span-1">
         <label class="block text-sm font-semibold text-gray-700 mb-2">
-          Search Products
+          {{ 'PRODUCTS.SEARCH_LABEL' | translate }}
         </label>
 
         <input
           type="text"
-          placeholder="Search products..."
+          [placeholder]="'PRODUCTS.SEARCH_PLACEHOLDER' | translate"
           [value]="searchTerm"
           (input)="onSearchChange($event)"
           class="w-full min-w-0 bg-white border border-gray-200 rounded-xl px-4 py-3 outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-100 transition"
@@ -50,22 +52,17 @@
       <div class="relative min-w-0" (click)="$event.stopPropagation()">
 
         <label class="block text-sm font-semibold text-gray-700 mb-2">
-          Category
+          {{ 'PRODUCTS.CATEGORY' | translate }}
         </label>
 
         <button
           type="button"
           (click)="toggleDropdown('category')"
           [attr.aria-expanded]="activeDropdown === 'category'"
-          class="w-full flex items-center justify-between gap-3
-            bg-white border border-gray-200 rounded-xl
-            px-4 py-3 text-gray-700
-            hover:border-sky-400
-            focus:outline-none focus:ring-2 focus:ring-sky-100
-            transition cursor-pointer"
+          class="w-full flex items-center justify-between gap-3 bg-white border border-gray-200 rounded-xl px-4 py-3 text-gray-700 hover:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-100 transition cursor-pointer"
         >
           <span class="truncate">
-            {{ getSelectedCategoryName() }}
+            {{ getSelectedCategoryName() | translate }}
           </span>
 
           <svg
@@ -85,35 +82,29 @@
         </button>
 
         @if (activeDropdown === 'category') {
-          <div
-            class="absolute top-full left-0 right-0 mt-2
-              bg-white border border-gray-200 rounded-xl
-              shadow-xl z-50 max-h-60 overflow-y-auto p-2"
-          >
+          <div class="absolute top-full left-0 right-0 mt-2 bg-white border border-gray-200 rounded-xl shadow-xl z-50 max-h-60 overflow-y-auto p-2">
+
             <button
               type="button"
               (click)="selectCategory('All')"
-              class="w-full text-left px-3 py-2.5 rounded-lg
-                text-sm transition hover:bg-sky-50"
+              class="w-full text-left px-3 py-2.5 rounded-lg text-sm transition hover:bg-sky-50"
               [class.bg-sky-50]="selectedCategory === 'All'"
               [class.text-sky-600]="selectedCategory === 'All'"
               [class.font-semibold]="selectedCategory === 'All'"
             >
-              All Categories
+              {{ 'PRODUCTS.ALL_CATEGORIES' | translate }}
             </button>
 
             @for (category of categories; track category.slug) {
               <button
                 type="button"
                 (click)="selectCategory(category.slug)"
-                class="w-full text-left px-3 py-2.5 rounded-lg
-                  text-sm text-gray-700
-                  hover:bg-sky-50 hover:text-sky-600 transition"
+                class="w-full text-left px-3 py-2.5 rounded-lg text-sm text-gray-700 hover:bg-sky-50 hover:text-sky-600 transition"
                 [class.bg-sky-50]="selectedCategory === category.slug"
                 [class.text-sky-600]="selectedCategory === category.slug"
                 [class.font-semibold]="selectedCategory === category.slug"
               >
-                {{ category.name }}
+                {{ getCategoryTranslationKey(category.slug) | translate }}
               </button>
             }
           </div>
@@ -124,22 +115,17 @@
       <div class="relative min-w-0" (click)="$event.stopPropagation()">
 
         <label class="block text-sm font-semibold text-gray-700 mb-2">
-          Sort By
+          {{ 'PRODUCTS.SORT_LABEL' | translate }}
         </label>
 
         <button
           type="button"
           (click)="toggleDropdown('sort')"
           [attr.aria-expanded]="activeDropdown === 'sort'"
-          class="w-full flex items-center justify-between gap-3
-            bg-white border border-gray-200 rounded-xl
-            px-4 py-3 text-gray-700
-            hover:border-sky-400
-            focus:outline-none focus:ring-2 focus:ring-sky-100
-            transition cursor-pointer"
+          class="w-full flex items-center justify-between gap-3 bg-white border border-gray-200 rounded-xl px-4 py-3 text-gray-700 hover:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-100 transition cursor-pointer"
         >
           <span class="truncate">
-            {{ getSelectedSortName() }}
+            {{ getSelectedSortName() | translate }}
           </span>
 
           <svg
@@ -159,48 +145,39 @@
         </button>
 
         @if (activeDropdown === 'sort') {
-          <div
-            class="absolute top-full left-0 right-0 mt-2
-              bg-white border border-gray-200 rounded-xl
-              shadow-xl z-50 p-2"
-          >
+          <div class="absolute top-full left-0 right-0 mt-2 bg-white border border-gray-200 rounded-xl shadow-xl z-50 p-2">
+
             <button
               type="button"
               (click)="selectSort('default')"
-              class="w-full text-left px-3 py-2.5 rounded-lg
-                text-sm text-gray-700 hover:bg-sky-50
-                hover:text-sky-600 transition"
+              class="w-full text-left px-3 py-2.5 rounded-lg text-sm text-gray-700 hover:bg-sky-50 hover:text-sky-600 transition"
               [class.bg-sky-50]="sortBy === 'default'"
               [class.text-sky-600]="sortBy === 'default'"
               [class.font-semibold]="sortBy === 'default'"
             >
-              Default Sorting
+              {{ 'PRODUCTS.SORT.DEFAULT' | translate }}
             </button>
 
             <button
               type="button"
               (click)="selectSort('lowToHigh')"
-              class="w-full text-left px-3 py-2.5 rounded-lg
-                text-sm text-gray-700 hover:bg-sky-50
-                hover:text-sky-600 transition"
+              class="w-full text-left px-3 py-2.5 rounded-lg text-sm text-gray-700 hover:bg-sky-50 hover:text-sky-600 transition"
               [class.bg-sky-50]="sortBy === 'lowToHigh'"
               [class.text-sky-600]="sortBy === 'lowToHigh'"
               [class.font-semibold]="sortBy === 'lowToHigh'"
             >
-              Price: Low to High
+              {{ 'PRODUCTS.SORT.LOW_TO_HIGH' | translate }}
             </button>
 
             <button
               type="button"
               (click)="selectSort('highToLow')"
-              class="w-full text-left px-3 py-2.5 rounded-lg
-                text-sm text-gray-700 hover:bg-sky-50
-                hover:text-sky-600 transition"
+              class="w-full text-left px-3 py-2.5 rounded-lg text-sm text-gray-700 hover:bg-sky-50 hover:text-sky-600 transition"
               [class.bg-sky-50]="sortBy === 'highToLow'"
               [class.text-sky-600]="sortBy === 'highToLow'"
               [class.font-semibold]="sortBy === 'highToLow'"
             >
-              Price: High to Low
+              {{ 'PRODUCTS.SORT.HIGH_TO_LOW' | translate }}
             </button>
           </div>
         }
@@ -211,7 +188,11 @@
     <!-- Products Count -->
     @if (!loading && !errorMessage) {
       <p class="text-gray-500 mb-6">
-        Showing {{ visibleProducts.length }} of {{ filteredProducts.length }} products
+        {{ 'PRODUCTS.SHOWING' | translate }}
+        {{ visibleProducts.length }}
+        {{ 'PRODUCTS.OF' | translate }}
+        {{ filteredProducts.length }}
+        {{ 'PRODUCTS.PRODUCTS_COUNT' | translate }}
       </p>
     }
 
@@ -221,15 +202,10 @@
 
         @for (item of [1, 2, 3, 4, 5, 6, 7, 8]; track item) {
           <div class="bg-white rounded-2xl overflow-hidden shadow-sm animate-pulse">
-
-            <!-- Image Skeleton -->
             <div class="h-64 bg-gray-200"></div>
 
-            <!-- Content Skeleton -->
             <div class="p-5 space-y-4">
-
               <div class="h-3 bg-gray-200 rounded w-1/3"></div>
-
               <div class="h-5 bg-gray-200 rounded w-4/5"></div>
 
               <div class="flex justify-between items-center pt-2">
@@ -238,24 +214,22 @@
               </div>
 
               <div class="h-11 bg-gray-200 rounded-lg mt-4"></div>
-
             </div>
           </div>
         }
-
       </div>
     }
 
     <!-- Error -->
     @if (errorMessage) {
       <div class="text-center py-16">
-        <p class="text-red-500">{{ errorMessage }}</p>
+        <p class="text-red-500">{{ errorMessage | translate }}</p>
 
         <button
           (click)="loadProducts()"
           class="mt-4 bg-sky-600 text-white px-5 py-2 rounded-lg"
         >
-          Try Again
+          {{ 'PRODUCTS.TRY_AGAIN' | translate }}
         </button>
       </div>
     }
@@ -266,7 +240,6 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
 
-          <!-- Visible Products -->
           @for (product of visibleProducts; track product.id) {
             <div class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition">
 
@@ -284,11 +257,9 @@
                 <button
                   type="button"
                   (click)="toggleWishlist(product)"
-                  [attr.aria-label]="isInWishlist(product.id) ? 'Remove from Wishlist' : 'Add to Wishlist'"
-                  [title]="isInWishlist(product.id) ? 'Remove from Wishlist' : 'Add to Wishlist'"
-                  class="absolute top-4 right-4 bg-white rounded-full w-10 h-10
-                    shadow flex items-center justify-center text-2xl
-                    hover:scale-110 transition-all duration-200 cursor-pointer"
+                  [attr.aria-label]="(isInWishlist(product.id) ? 'PRODUCTS.REMOVE_WISHLIST' : 'PRODUCTS.ADD_WISHLIST') | translate"
+                  [title]="(isInWishlist(product.id) ? 'PRODUCTS.REMOVE_WISHLIST' : 'PRODUCTS.ADD_WISHLIST') | translate"
+                  class="absolute top-4 right-4 bg-white rounded-full w-10 h-10 shadow flex items-center justify-center text-2xl hover:scale-110 transition-all duration-200 cursor-pointer"
                   [class.text-red-500]="isInWishlist(product.id)"
                   [class.text-gray-400]="!isInWishlist(product.id)"
                 >
@@ -303,7 +274,7 @@
 
               <div class="p-5">
                 <p class="text-sky-600 text-sm mb-2">
-                  {{ product.category }}
+                  {{ getCategoryTranslationKey(product.category) | translate }}
                 </p>
 
                 <h3 class="font-bold text-gray-800 text-lg mb-3">
@@ -327,13 +298,9 @@
 
                 <button
                   (click)="addToCart(product)"
-                  class="w-full mt-5 bg-sky-600 hover:bg-sky-700
-                    text-white py-3 rounded-lg font-semibold
-                    cursor-pointer transition-all duration-300
-                    hover:shadow-lg hover:shadow-sky-200
-                    active:scale-[0.98]"
+                  class="w-full mt-5 bg-sky-600 hover:bg-sky-700 text-white py-3 rounded-lg font-semibold cursor-pointer transition-all duration-300 hover:shadow-lg hover:shadow-sky-200 active:scale-[0.98]"
                 >
-                  Add to Cart
+                  {{ 'PRODUCTS.ADD_TO_CART' | translate }}
                 </button>
               </div>
 
@@ -344,15 +311,10 @@
           @if (loadingMore) {
             @for (item of [1, 2, 3, 4, 5, 6, 7, 8]; track item) {
               <div class="bg-white rounded-2xl overflow-hidden shadow-sm animate-pulse">
-
-                <!-- Image Skeleton -->
                 <div class="h-64 bg-gray-200"></div>
 
-                <!-- Content Skeleton -->
                 <div class="p-5 space-y-4">
-
                   <div class="h-3 bg-gray-200 rounded w-1/3"></div>
-
                   <div class="h-5 bg-gray-200 rounded w-4/5"></div>
 
                   <div class="flex justify-between items-center pt-2">
@@ -361,7 +323,6 @@
                   </div>
 
                   <div class="h-11 bg-gray-200 rounded-lg mt-4"></div>
-
                 </div>
               </div>
             }
@@ -377,14 +338,14 @@
         <!-- End of Products -->
         @if (!hasMoreProducts && filteredProducts.length > 0) {
           <p class="text-center text-gray-400 text-sm py-10">
-            You've reached the end of the products.
+            {{ 'PRODUCTS.END_OF_PRODUCTS' | translate }}
           </p>
         }
 
       } @else {
         <div class="text-center py-16">
           <p class="text-gray-500 text-lg">
-            No products found.
+            {{ 'PRODUCTS.NO_PRODUCTS' | translate }}
           </p>
         </div>
       }
@@ -393,42 +354,36 @@
     <!-- Cart Toast -->
     @if (cartMessage) {
       <div
-        class="fixed top-24 right-6 z-[100] w-80 max-w-[calc(100vw-2rem)]
-          bg-white border border-slate-100 rounded-2xl shadow-xl
-          p-4 animate-[slideIn_0.3s_ease-out]"
+        class="fixed top-24 right-6 z-[100] w-80 max-w-[calc(100vw-2rem)] bg-white border border-slate-100 rounded-2xl shadow-xl p-4 animate-[slideIn_0.3s_ease-out]"
         role="status"
       >
         <div class="flex items-start gap-3">
 
-          <div
-            class="w-10 h-10 rounded-full bg-green-50
-              flex items-center justify-center shrink-0"
-          >
+          <div class="w-10 h-10 rounded-full bg-green-50 flex items-center justify-center shrink-0">
             <span class="text-green-600 text-xl">✓</span>
           </div>
 
           <div class="flex-1 min-w-0">
             <h3 class="font-bold text-slate-800">
-              Added to Cart!
+              {{ 'PRODUCTS.ADDED_TITLE' | translate }}
             </h3>
 
             <p class="text-sm text-slate-500 mt-1">
-              {{ cartMessage }}
+              {{ 'PRODUCTS.ADDED_MESSAGE' | translate:{ product: cartMessage } }}
             </p>
 
             <a
               routerLink="/cart"
-              class="inline-block text-sky-600 font-semibold
-                text-sm mt-3 hover:text-sky-700"
+              class="inline-block text-sky-600 font-semibold text-sm mt-3 hover:text-sky-700"
             >
-              View Cart →
+              {{ 'PRODUCTS.VIEW_CART' | translate }} →
             </a>
           </div>
 
           <button
             (click)="cartMessage = ''"
             class="text-slate-400 hover:text-slate-700 cursor-pointer"
-            aria-label="Close notification"
+            [attr.aria-label]="'PRODUCTS.CLOSE_NOTIFICATION' | translate"
           >
             ✕
           </button>

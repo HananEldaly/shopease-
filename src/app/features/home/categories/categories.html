@@ -5,29 +5,29 @@
     <!-- Section Heading -->
     <div class="text-center mb-12" appReveal>
       <p class="text-sky-600 font-semibold tracking-widest mb-2">
-        EXPLORE
+        {{ 'HOME.CATEGORIES.LABEL' | translate }}
       </p>
 
       <h2 class="text-3xl md:text-4xl font-bold text-gray-900">
-        Shop By Category
+        {{ 'HOME.CATEGORIES.TITLE' | translate }}
       </h2>
 
       <p class="text-gray-500 mt-3">
-        Find everything you need in one place.
+        {{ 'HOME.CATEGORIES.DESCRIPTION' | translate }}
       </p>
     </div>
 
     <!-- Loading -->
     @if (loading) {
       <p class="text-center text-sky-600 py-10">
-        Loading categories...
+        {{ 'HOME.CATEGORIES.LOADING' | translate }}
       </p>
     }
 
     <!-- Error -->
     @if (errorMessage) {
       <p class="text-center text-red-500 py-10">
-        {{ errorMessage }}
+        {{ errorMessage | translate }}
       </p>
     }
 
@@ -49,7 +49,7 @@
             <div class="h-44 md:h-52 overflow-hidden">
               <img
                 [src]="getCategoryImage(category.slug)"
-                [alt]="category.name"
+                [alt]="('PRODUCTS.CATEGORY_NAMES.' + category.slug) | translate"
                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
               />
             </div>
@@ -57,11 +57,11 @@
             <!-- Category Info -->
             <div class="p-5">
               <h3 class="font-bold text-gray-800 text-lg capitalize">
-                {{ category.name }}
+                {{ ('PRODUCTS.CATEGORY_NAMES.' + category.slug) | translate }}
               </h3>
 
               <p class="text-sm text-sky-600 mt-2 font-medium">
-                Explore Collection →
+                {{ 'HOME.CATEGORIES.EXPLORE_COLLECTION' | translate }} →
               </p>
             </div>
 
@@ -69,7 +69,7 @@
 
         } @empty {
           <p class="col-span-full text-center text-gray-500">
-            No categories found.
+            {{ 'HOME.CATEGORIES.EMPTY' | translate }}
           </p>
         }
 
@@ -82,7 +82,7 @@
           class="px-7 py-3 rounded-lg border border-sky-600
           text-sky-600 font-semibold hover:bg-sky-600
           hover:text-white transition duration-300">
-          View All Categories →
+          {{ 'HOME.CATEGORIES.VIEW_ALL' | translate }} →
         </button>
       </div>
     }

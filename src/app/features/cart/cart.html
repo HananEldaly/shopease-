@@ -1,29 +1,32 @@
+
 <section class="min-h-screen bg-slate-50 py-12">
     <div class="max-w-7xl mx-auto px-6">
+
         <!-- Breadcrumb -->
         <div class="text-sm text-gray-500 mb-8 flex items-center gap-2">
             <a routerLink="/" class="hover:text-sky-600 transition-colors">
-                Home
+                {{ 'CART.HOME' | translate }}
             </a>
 
             <span>/</span>
 
             <span class="text-gray-800 font-medium">
-                Cart
+                {{ 'CART.BREADCRUMB' | translate }}
             </span>
         </div>
+
         <!-- Page Heading -->
         <div class="mb-10">
             <p class="text-sky-600 font-semibold uppercase tracking-wider text-sm mb-2">
-                Your Shopping
+                {{ 'CART.SUBTITLE' | translate }}
             </p>
 
             <h1 class="text-3xl md:text-4xl font-bold text-slate-800">
-                Shopping Cart
+                {{ 'CART.TITLE' | translate }}
             </h1>
 
             <p class="text-slate-500 mt-2">
-                Review your items before proceeding to checkout.
+                {{ 'CART.DESCRIPTION' | translate }}
             </p>
         </div>
 
@@ -41,7 +44,11 @@
                     <!-- Product Image -->
                     <div class="w-full sm:w-32 h-32 bg-slate-50 rounded-xl
                           flex items-center justify-center overflow-hidden">
-                        <img [src]="item.thumbnail" [alt]="item.title" class="w-full h-full object-contain p-3" />
+                        <img
+                            [src]="item.thumbnail"
+                            [alt]="item.title"
+                            class="w-full h-full object-contain p-3"
+                        />
                     </div>
 
                     <!-- Product Info -->
@@ -57,10 +64,18 @@
                             </p>
                         </div>
 
-                        <button (click)="removeItem(item.id)" class="text-red-500 hover:text-red-700 text-sm font-medium
+                        <button
+                            (click)="removeItem(item.id)"
+                            class="text-red-500 hover:text-red-700 text-sm font-medium
                             self-start mt-4 cursor-pointer flex items-center gap-2">
-                            <lucide-icon [img]="Trash2" [size]="16" [strokeWidth]="2"></lucide-icon>
-                            Remove
+
+                            <lucide-icon
+                                [img]="Trash2"
+                                [size]="16"
+                                [strokeWidth]="2">
+                            </lucide-icon>
+
+                            {{ 'CART.REMOVE' | translate }}
                         </button>
 
                     </div>
@@ -71,8 +86,11 @@
 
                         <div class="flex items-center border border-slate-200 rounded-lg">
 
-                            <button (click)="decreaseQuantity(item)" class="px-3 py-2 text-slate-600 hover:bg-slate-100
-                           rounded-l-lg cursor-pointer">
+                            <button
+                                (click)="decreaseQuantity(item)"
+                                [attr.aria-label]="'CART.DECREASE' | translate"
+                                class="px-3 py-2 text-slate-600 hover:bg-slate-100
+                                rounded-l-lg cursor-pointer">
                                 −
                             </button>
 
@@ -80,8 +98,11 @@
                                 {{ item.quantity }}
                             </span>
 
-                            <button (click)="increaseQuantity(item)" class="px-3 py-2 text-slate-600 hover:bg-slate-100
-                           rounded-r-lg cursor-pointer">
+                            <button
+                                (click)="increaseQuantity(item)"
+                                [attr.aria-label]="'CART.INCREASE' | translate"
+                                class="px-3 py-2 text-slate-600 hover:bg-slate-100
+                                rounded-r-lg cursor-pointer">
                                 +
                             </button>
 
@@ -100,7 +121,7 @@
                 <a routerLink="/products" class="inline-flex items-center gap-2 text-sky-600
                    hover:text-sky-700 font-semibold mt-4">
                     <span>←</span>
-                    Continue Shopping
+                    {{ 'CART.CONTINUE_SHOPPING' | translate }}
                 </a>
 
             </div>
@@ -112,23 +133,29 @@
                       border border-slate-100 sticky top-24">
 
                     <h2 class="text-xl font-bold text-slate-800 mb-6">
-                        Order Summary
+                        {{ 'CART.ORDER_SUMMARY' | translate }}
                     </h2>
 
                     <div class="flex justify-between text-slate-500 mb-4">
-                        <span>Items ({{ cartItems.length }})</span>
+                        <span>
+                            {{ 'CART.ITEMS' | translate:{ count: cartItems.length } }}
+                        </span>
+
                         <span>{{ subtotal | currency:'USD' }}</span>
                     </div>
 
                     <div class="flex justify-between text-slate-500 mb-4">
-                        <span>Shipping</span>
-                        <span class="text-green-600 font-medium">Free</span>
+                        <span>{{ 'CART.SHIPPING' | translate }}</span>
+
+                        <span class="text-green-600 font-medium">
+                            {{ 'CART.FREE' | translate }}
+                        </span>
                     </div>
 
                     <div class="border-t border-slate-200 pt-4 mt-4">
                         <div class="flex justify-between items-center">
                             <span class="text-lg font-bold text-slate-800">
-                                Total
+                                {{ 'CART.TOTAL' | translate }}
                             </span>
 
                             <span class="text-2xl font-bold text-sky-600">
@@ -139,11 +166,11 @@
 
                     <a routerLink="/checkout" class="block text-center w-full bg-sky-600 hover:bg-sky-700
                      text-white font-semibold py-3 rounded-xl mt-7 transition cursor-pointer">
-                        Proceed to Checkout
+                        {{ 'CART.CHECKOUT' | translate }}
                     </a>
 
                     <p class="text-xs text-slate-400 text-center mt-4">
-                        Shipping is free on all orders.
+                        {{ 'CART.SHIPPING_NOTE' | translate }}
                     </p>
 
                 </div>
@@ -164,16 +191,16 @@
             </div>
 
             <h2 class="text-2xl font-bold text-slate-800 mb-3">
-                Your Cart is Empty
+                {{ 'CART.EMPTY_TITLE' | translate }}
             </h2>
 
             <p class="text-slate-500 mb-8">
-                Looks like you haven't added anything to your cart yet.
+                {{ 'CART.EMPTY_DESCRIPTION' | translate }}
             </p>
 
             <a routerLink="/products" class="inline-block bg-sky-600 hover:bg-sky-700 text-white
                  font-semibold px-8 py-3 rounded-xl transition">
-                Start Shopping
+                {{ 'CART.START_SHOPPING' | translate }}
             </a>
 
         </div>

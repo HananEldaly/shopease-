@@ -1,23 +1,30 @@
+
 <section class="min-h-screen bg-slate-50 py-12">
     <div class="max-w-7xl mx-auto px-6">
 
         <!-- Breadcrumb -->
         <div class="text-sm text-gray-500 mb-8 flex items-center gap-2">
             <a routerLink="/" class="hover:text-sky-600 transition-colors">
-                Home
+                {{ 'WISHLIST.HOME' | translate }}
             </a>
             <span>/</span>
-            <span class="text-gray-800 font-medium">Wishlist</span>
+            <span class="text-gray-800 font-medium">
+                {{ 'WISHLIST.BREADCRUMB' | translate }}
+            </span>
         </div>
 
         <!-- Heading -->
         <div class="mb-10">
-            <p class="text-sky-600 font-semibold text-sm mb-2">YOUR FAVORITES</p>
+            <p class="text-sky-600 font-semibold text-sm mb-2">
+                {{ 'WISHLIST.SUBTITLE' | translate }}
+            </p>
+
             <h1 class="text-3xl md:text-4xl font-bold text-slate-800">
-                My Wishlist
+                {{ 'WISHLIST.TITLE' | translate }}
             </h1>
+
             <p class="text-slate-500 mt-2">
-                Your favorite products, all in one place.
+                {{ 'WISHLIST.DESCRIPTION' | translate }}
             </p>
         </div>
 
@@ -27,16 +34,16 @@
             <div class="text-6xl mb-5">♡</div>
 
             <h2 class="text-2xl font-bold text-slate-800 mb-3">
-                Your wishlist is empty
+                {{ 'WISHLIST.EMPTY_TITLE' | translate }}
             </h2>
 
             <p class="text-slate-500 mb-7">
-                You haven't added any products to your wishlist yet.
+                {{ 'WISHLIST.EMPTY_DESCRIPTION' | translate }}
             </p>
 
-            <a routerLink="/products" class="inline-block bg-sky-600 hover:bg-sky-700 text-white
-                 px-8 py-3 rounded-xl font-semibold transition-colors">
-                Explore Products
+            <a routerLink="/products"
+                class="inline-block bg-sky-600 hover:bg-sky-700 text-white px-8 py-3 rounded-xl font-semibold transition-colors">
+                {{ 'WISHLIST.EXPLORE_PRODUCTS' | translate }}
             </a>
         </div>
         }
@@ -48,26 +55,27 @@
                 <span class="font-bold text-slate-800">
                     {{ wishlistItems.length }}
                 </span>
-                Saved Products
+                {{ 'WISHLIST.SAVED_PRODUCTS' | translate }}
             </p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
 
             @for (product of wishlistItems; track product.id) {
-            <div class="bg-white rounded-2xl overflow-hidden shadow-sm
-                      hover:shadow-lg transition-all duration-300">
+            <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300">
 
                 <!-- Product Image -->
                 <div class="relative bg-slate-100 h-56 p-5">
                     <a [routerLink]="['/products', product.id]">
-                        <img [src]="product.thumbnail" [alt]="product.title" class="w-full h-full object-contain" />
+                        <img [src]="product.thumbnail" [alt]="product.title"
+                            class="w-full h-full object-contain" />
                     </a>
 
                     <!-- Remove Button -->
-                    <button (click)="removeFromWishlist(product.id)" aria-label="Remove from wishlist" class="absolute top-4 right-4 w-10 h-10 bg-white
-                       rounded-full shadow-sm text-red-500 text-xl
-                       hover:bg-red-50 cursor-pointer transition-colors">
+                    <button
+                        (click)="removeFromWishlist(product.id)"
+                        [attr.aria-label]="'WISHLIST.REMOVE' | translate"
+                        class="absolute top-4 right-4 w-10 h-10 bg-white rounded-full shadow-sm text-red-500 text-xl hover:bg-red-50 cursor-pointer transition-colors">
                         ♥
                     </button>
                 </div>
@@ -75,11 +83,11 @@
                 <!-- Product Info -->
                 <div class="p-5">
                     <p class="text-xs text-sky-600 font-semibold uppercase mb-2">
-                        {{ product.category }}
+                        {{ ('PRODUCTS.CATEGORY_NAMES.' + product.category) | translate }}
                     </p>
 
-                    <a [routerLink]="['/products', product.id]" class="font-semibold text-slate-800 hover:text-sky-600
-                       transition-colors line-clamp-2">
+                    <a [routerLink]="['/products', product.id]"
+                        class="font-semibold text-slate-800 hover:text-sky-600 transition-colors line-clamp-2">
                         {{ product.title }}
                     </a>
 
@@ -93,12 +101,10 @@
                         </span>
                     </div>
 
-                    <button (click)="addToCart(product)" class="w-full mt-5 bg-sky-600 hover:bg-sky-700
-                       text-white py-3 rounded-xl font-semibold
-                       cursor-pointer transition-all duration-300
-                       hover:shadow-lg hover:shadow-sky-200
-                       active:scale-[0.98]">
-                        Add to Cart
+                    <button
+                        (click)="addToCart(product)"
+                        class="w-full mt-5 bg-sky-600 hover:bg-sky-700 text-white py-3 rounded-xl font-semibold cursor-pointer transition-all duration-300 hover:shadow-lg hover:shadow-sky-200 active:scale-[0.98]">
+                        {{ 'WISHLIST.ADD_TO_CART' | translate }}
                     </button>
                 </div>
             </div>
@@ -108,34 +114,36 @@
 
     </div>
 
+    <!-- Cart Toast -->
     @if (cartMessage) {
-    <div class="fixed top-24 right-6 z-[100] w-80 max-w-[calc(100vw-2rem)]
-           bg-white border border-slate-100 rounded-2xl shadow-xl
-           p-4 animate-[slideIn_0.3s_ease-out]" role="status">
+    <div class="fixed top-24 right-6 z-[100] w-80 max-w-[calc(100vw-2rem)] bg-white border border-slate-100 rounded-2xl shadow-xl p-4 animate-[slideIn_0.3s_ease-out]"
+        role="status">
+
         <div class="flex items-start gap-3">
 
-            <div class="w-10 h-10 rounded-full bg-green-50
-                  flex items-center justify-center shrink-0">
+            <div class="w-10 h-10 rounded-full bg-green-50 flex items-center justify-center shrink-0">
                 <span class="text-green-600 text-xl">✓</span>
             </div>
 
             <div class="flex-1 min-w-0">
                 <h3 class="font-bold text-slate-800">
-                    Added to Cart!
+                    {{ 'WISHLIST.ADDED_TITLE' | translate }}
                 </h3>
 
                 <p class="text-sm text-slate-500 mt-1">
-                    {{ cartMessage }}
+                    {{ 'WISHLIST.ADDED_MESSAGE' | translate:{ product: cartMessage } }}
                 </p>
 
-                <a routerLink="/cart" class="inline-block text-sky-600 font-semibold
-                 text-sm mt-3 hover:text-sky-700">
-                    View Cart →
+                <a routerLink="/cart"
+                    class="inline-block text-sky-600 font-semibold text-sm mt-3 hover:text-sky-700">
+                    {{ 'WISHLIST.VIEW_CART' | translate }} →
                 </a>
             </div>
 
-            <button (click)="cartMessage = ''" class="text-slate-400 hover:text-slate-700 cursor-pointer"
-                aria-label="Close notification">
+            <button
+                (click)="cartMessage = ''"
+                class="text-slate-400 hover:text-slate-700 cursor-pointer"
+                [attr.aria-label]="'WISHLIST.CLOSE_NOTIFICATION' | translate">
                 ✕
             </button>
 
